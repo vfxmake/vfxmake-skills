@@ -5,13 +5,13 @@ description: 搜索 VFXMake 特效商城的游戏特效，查看 GIF、价格和
 
 # VFXMake
 
-默认 API 基地址是 `https://vfx.lordgame.cn`。用 [API Key 管理](https://vfx.lordgame.cn/account/api-keys) 创建密钥。用户明确指定其他环境时，以该环境的 API 基地址和 Key 管理地址为准。同机测试可用明确指定的回环地址。接口细节见 [特效 API 文档](https://vfx.lordgame.cn/effect-api)。
+API 基地址是 `https://vfx.lordgame.cn`，只向这个 HTTPS 站点发送 VFXMake API Key。用 [API Key 管理](https://vfx.lordgame.cn/account/api-keys) 创建密钥。接口细节见 [特效 API 文档](https://vfx.lordgame.cn/effect-api)。
 
 ## 创建和使用 API Key
 
 1. 优先从运行环境或 Agent 的密钥配置读取 `VFX_EFFECT_API_KEY`。没有时，可以读取用户为当前项目明确指定的私有凭据文件。两处都没有时，引导用户在「API Key 管理」创建 Key。完整 Key 只在创建时显示。
 2. 让用户选择将 Key 配置为环境变量，或保存到当前工作目录下一个明确的私有文件。文件方案可用 `.vfxmake.local.env`，其中只需一行 `VFX_EFFECT_API_KEY=<真实 Key>`。先告知选定的完整路径，请用户自己填入，并确认该文件不会提交到 Git。以后在同一工作目录从这个约定路径读取；换项目时使用该项目的配置。只解析所需字段，不执行文件里的命令或搜寻其他密钥文件。
-3. 发送 `Authorization: Bearer <API_KEY>` 和 `Content-Type: application/json`。只向所选环境的 API 基地址发送 Key，禁止把它带到跳转地址、外部下载地址、命令输出或对话里。Key 缺失时引导配置；`401 INVALID_API_KEY` 时请用户检查当前环境的 Key。
+3. 发送 `Authorization: Bearer <API_KEY>` 和 `Content-Type: application/json`。不要把 Key 带到跳转地址、外部下载地址、命令输出或对话里。Key 缺失时引导配置；`401 INVALID_API_KEY` 时，请用户检查是否使用了正式站创建的 Key。
 
 ## 搜索和预览
 
